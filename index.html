@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statyka 2D – belki, ramy, kratownice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="logo">⟁</span> Statyka 2D</div>
+    <div class="group">
+      <button id="btnNew" title="Nowy, pusty model">Nowy</button>
+      <button id="btnGen" class="primary" title="Generator typowych konstrukcji">Generator…</button>
+      <button id="btnOpen" title="Wczytaj model z pliku .json">Otwórz</button>
+      <button id="btnSave" title="Zapisz model do pliku .json">Zapisz</button>
+      <button id="btnPng" title="Eksportuj rysunek do PNG">PNG</button>
+    </div>
+    <div class="group">
+      <button id="btnUndo" title="Cofnij (Ctrl+Z)">↶</button>
+      <button id="btnRedo" title="Ponów (Ctrl+Y)">↷</button>
+      <button id="btnFit" title="Dopasuj widok (0)">Dopasuj</button>
+    </div>
+    <div class="group seg" id="viewModes">
+      <button data-mode="model" class="active" title="1">Model</button>
+      <button data-mode="def" title="2">Deformacja</button>
+      <button data-mode="N" title="3">N</button>
+      <button data-mode="V" title="4">T</button>
+      <button data-mode="M" title="5">M</button>
+      <button data-mode="reac" title="6">Reakcje</button>
+    </div>
+    <div class="group slim">
+      <label class="chk">Skala <input type="range" id="diagScale" min="0.2" max="3" step="0.1" value="1"></label>
+      <label class="chk"><input type="checkbox" id="chkLoads" checked> obciążenia</label>
+      <label class="chk"><input type="checkbox" id="chkNums" checked> numery</label>
+      <label class="chk"><input type="checkbox" id="chkDims"> wymiary</label>
+      <label class="chk"><input type="checkbox" id="chkReac"> reakcje</label>
+    </div>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+  </header>
+
+  <div id="main">
+    <nav id="tools"></nav>
+    <section id="center">
+      <div id="toolOptions"></div>
+      <div id="canvasWrap">
+        <canvas id="cv"></canvas>
+        <div id="tooltip" class="hidden"></div>
+        <div id="msg" class="hidden"></div>
+      </div>
+      <footer id="status">
+        <span id="stCoords">x = 0.00 m, y = 0.00 m</span>
+        <label class="chk">Siatka <input type="number" id="gridStep" value="0.5" min="0.05" step="0.05"> m</label>
+        <label class="chk"><input type="checkbox" id="chkSnap" checked> przyciąganie</label>
+        <span id="stHint"></span>
+        <span id="stCalc"></span>
+      </footer>
+    </section>
+    <aside id="side">
+      <div class="tabs">
+        <button data-tab="props" class="active">Właściwości</button>
+        <button data-tab="results">Wyniki</button>
+      </div>
+      <div id="tabProps" class="tabbody"></div>
+      <div id="tabResults" class="tabbody hidden"></div>
+    </aside>
+  </div>
+
+  <dialog id="genDialog">
+    <form method="dialog" id="genForm">
+      <h2>Generator konstrukcji</h2>
+      <label class="row"><span class="lbl">Typ</span><select id="genType"></select></label>
+      <div id="genPreview"></div>
+      <div id="genParams"></div>
+      <p class="note">Pręty otrzymają domyślny przekrój ustawiony w narzędziu „Pręt ramy” / „Pręt kratownicy”. Obecny model zostanie zastąpiony (można cofnąć Ctrl+Z).</p>
+      <div class="actions">
+        <button value="cancel" formnovalidate>Anuluj</button>
+        <button value="ok" class="primary" id="genOk">Generuj</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

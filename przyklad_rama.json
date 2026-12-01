@@ -1,0 +1,264 @@
+{
+ "app": "statyka2d",
+ "version": 1,
+ "model": {
+  "nodes": [
+   {
+    "id": 1,
+    "x": 0,
+    "y": 0,
+    "sup": "sliderX",
+    "label": "A"
+   },
+   {
+    "id": 2,
+    "x": 0,
+    "y": 4,
+    "sup": null,
+    "label": ""
+   },
+   {
+    "id": 3,
+    "x": 2,
+    "y": 4,
+    "sup": null,
+    "label": "D"
+   },
+   {
+    "id": 4,
+    "x": 6,
+    "y": 4,
+    "sup": null,
+    "label": "E"
+   },
+   {
+    "id": 5,
+    "x": 9,
+    "y": 4,
+    "sup": null,
+    "label": ""
+   },
+   {
+    "id": 6,
+    "x": 9,
+    "y": 6,
+    "sup": "rollerY",
+    "label": "C"
+   },
+   {
+    "id": 7,
+    "x": 12,
+    "y": 0,
+    "sup": "pin",
+    "label": "B"
+   }
+  ],
+  "elements": [
+   {
+    "id": 8,
+    "n1": 1,
+    "n2": 3,
+    "type": "frame",
+    "E": 210,
+    "A": 53.8,
+    "I": 8356,
+    "h1": false,
+    "h2": true
+   },
+   {
+    "id": 9,
+    "n1": 2,
+    "n2": 3,
+    "type": "frame",
+    "E": 210,
+    "A": 53.8,
+    "I": 8356,
+    "h1": false,
+    "h2": false
+   },
+   {
+    "id": 10,
+    "n1": 3,
+    "n2": 4,
+    "type": "frame",
+    "E": 210,
+    "A": 53.8,
+    "I": 8356,
+    "h1": false,
+    "h2": true
+   },
+   {
+    "id": 11,
+    "n1": 4,
+    "n2": 5,
+    "type": "frame",
+    "E": 210,
+    "A": 53.8,
+    "I": 8356,
+    "h1": false,
+    "h2": false
+   },
+   {
+    "id": 12,
+    "n1": 5,
+    "n2": 6,
+    "type": "frame",
+    "E": 210,
+    "A": 53.8,
+    "I": 8356,
+    "h1": false,
+    "h2": false
+   },
+   {
+    "id": 13,
+    "n1": 5,
+    "n2": 7,
+    "type": "frame",
+    "E": 210,
+    "A": 53.8,
+    "I": 8356,
+    "h1": false,
+    "h2": false
+   }
+  ],
+  "nodeLoads": [],
+  "elemLoads": [
+   {
+    "id": 15,
+    "elem": 9,
+    "kind": "dist",
+    "dir": "gy",
+    "q1": -12,
+    "q2": -9.333333,
+    "a": 0,
+    "b": null,
+    "g": 30,
+    "gq": [
+     -12,
+     0
+    ]
+   },
+   {
+    "id": 16,
+    "elem": 10,
+    "kind": "dist",
+    "dir": "gy",
+    "q1": -9.333333,
+    "q2": -4,
+    "a": 0,
+    "b": null,
+    "g": 30,
+    "gq": [
+     -12,
+     0
+    ]
+   },
+   {
+    "id": 17,
+    "elem": 11,
+    "kind": "dist",
+    "dir": "gy",
+    "q1": -4,
+    "q2": 0,
+    "a": 0,
+    "b": null,
+    "g": 30,
+    "gq": [
+     -12,
+     0
+    ]
+   },
+   {
+    "id": 18,
+    "elem": 8,
+    "kind": "moment",
+    "a": 4.472136,
+    "M": -20
+   },
+   {
+    "id": 31,
+    "elem": 13,
+    "kind": "point",
+    "a": 0,
+    "Fx": 0,
+    "Fy": 30,
+    "local": true
+   }
+  ],
+  "dims": [
+   {
+    "id": 19,
+    "p1": {
+     "node": 1
+    },
+    "p2": {
+     "node": 3
+    },
+    "type": "h",
+    "off": -1,
+    "text": ""
+   },
+   {
+    "id": 20,
+    "p1": {
+     "node": 3
+    },
+    "p2": {
+     "node": 4
+    },
+    "type": "h",
+    "off": -5,
+    "text": ""
+   },
+   {
+    "id": 21,
+    "p1": {
+     "node": 4
+    },
+    "p2": {
+     "node": 5
+    },
+    "type": "h",
+    "off": -5,
+    "text": ""
+   },
+   {
+    "id": 22,
+    "p1": {
+     "node": 5
+    },
+    "p2": {
+     "node": 7
+    },
+    "type": "h",
+    "off": -5,
+    "text": ""
+   },
+   {
+    "id": 23,
+    "p1": {
+     "node": 7
+    },
+    "p2": {
+     "node": 5
+    },
+    "type": "v",
+    "off": -1,
+    "text": ""
+   },
+   {
+    "id": 24,
+    "p1": {
+     "node": 5
+    },
+    "p2": {
+     "node": 6
+    },
+    "type": "v",
+    "off": -4,
+    "text": ""
+   }
+  ],
+  "nextId": 32
+ }
+}
